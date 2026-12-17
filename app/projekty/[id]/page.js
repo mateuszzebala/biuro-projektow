@@ -1,0 +1,23 @@
+'use client';
+import { useState } from 'react';
+import { useParams } from 'next/navigation';
+import { useApp } from '@/lib/store.js';
+import Projekt, { useProjekt, Brak } from '@/components/Projekt.js';
+import { DodajDokument, ZmienEtap, Historia } from '@/components/okna.js';
+import { wierszeZespolu, Dokumenty } from '@/components/wiersze.js';
+import { statusNaboru, osobaZ, mozeProwadzic } from '@/lib/logika.js';
+import { dataPl, zaDni, pl } from '@/lib/tekst.js';
+import { css, Cols, TPanel, Panel, H2, Table, Nabor, Dl, Lk, SBtn, Btn, Sm, Ev, Note, Modal, G, K, L, M } from '@/components/ui.js';
+
+const Cell = ({ l, v, d }) => <div style={css('flex: 1 1 200px; display: flex; flex-direction: column; gap: 5px')}><span style={css(`font-size: 12px; color: ${M}`)}>{l}</span><div style={css('font-size: 14px; font-weight: 500')}>{v}</div><Sm>{d}</Sm></div>;
+export default function Karta() {
+  const { id } = useParams(); const p = useProjekt(id); const { s } = useApp(); const [okno, setOkno] = useState(null); if (!p) return <Brak />; const zam = () => setOkno(null);
+  const n = s.nabory.find((x) => x.id === p.naborId); const st = statusNaboru(n, s.dzis); const kier = osobaZ(s, p.kierownikId); const E = ['Przygotowanie', 'Ocena', ...(p.etap === 'Odrzucenie' ? ['Odrzucenie'] : ['Realizacja', 'Zakończenie'])]; const ie = E.indexOf(p.etap); const w = p.wynik;
+  const krotka = p.historia.slice(0, 5); const moze = mozeProwadzic(s, p) && s.ja.rola === 'biuro';
+  return <Projekt p={p} on="Przegląd" acts={moze && !['Zakończenie', 'Odrzucenie'].includes(p.etap) && <Btn onClick={() => setOkno(<ZmienEtap p={p} close={zam} />)}>Zmień etap</Btn>}>
+    <section style={css(`border-bottom: 1px solid ${L}; padding: 18px 28px 20px; display: flex; flex-wrap: wrap; gap: 18px 32px`)}><Cell l="Status naboru" v={<Nabor s={st} />} d={!n ? p.naborOpis : st === 'Zapowiedziany' ? `rusza ${dataPl(n.start)}` : n.termin ? `do ${dataPl(n.termin)}, ${zaDni(s.dzis, n.termin)}` : 'termin nieznany'} /><Cell l="Wynik oceny wniosku" v={w.punkty ? `${w.stan}, ${w.punkty} z 15 pkt` : w.stan} d={w.stan === 'Nie oceniano' ? 'wniosek nie został złożony' : w.dalej ? `II etap: ${w.dalej}` : p.zlozono ? `złożony ${dataPl(p.zlozono)}` : p.naborOpis} />
+      <div style={css('flex: 3 1 440px; display: flex; flex-direction: column; gap: 10px')}><span style={css(`font-size: 12px; color: ${M}`)}>Etap projektu</span><ol style={css('list-style: none; margin: 0; padding: 0; display: flex')}>{E.map((e, i) => <li key={e} aria-current={i === ie ? 'step' : undefined} style={css(`flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: ${i === ie ? K : M}; font-weight: ${i === ie ? 600 : 400}`)}><span aria-hidden="true" style={css('display: flex; align-items: center')}><span style={css(`width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; ${i <= ie ? `background: ${e === 'Odrzucenie' ? '#A71930' : G}; border: 2px solid ${e === 'Odrzucenie' ? '#A71930' : G}` : 'background: #FFFFFF; border: 2px solid #B9C3BE'}; flex: none`)} /><span style={css(`flex: 1; height: 2px; background: ${i === E.length - 1 ? 'transparent' : i < ie ? G : '#D5DCD8'}`)} /></span>{e}</li>)}</ol></div></section>
+    {p.zespol.komentarz && p.zespol.stan !== 'Czeka na decyzję' && p.etap === 'Przygotowanie' && <div style={css('padding: 16px 28px 0')}><Note k={p.zespol.stan === 'Zatwierdzony' ? 'g' : 'a'} i={p.zespol.stan === 'Zatwierdzony' ? 'ok' : 'warn'}>{p.zespol.stan}. Komentarz koordynatorki: {p.zespol.komentarz}</Note></div>}
+    <Cols wb={290} a={<><TPanel head={<H2 r={<Lk s={13} href={`/projekty/${p.id}/dobor`}>Dobór zespołu</Lk>}>Zespół</H2>}><Table label="Zespół" minw={660} cols={[['Osoba', 28], ['Rola', 28], ['Odpowiedź', 20], ['Doświadczenie', 24]]} rows={wierszeZespolu(s, p)} klucze={p.role.map((r) => r.id)} /></TPanel><TPanel head={<H2 r={s.ja.rola !== 'koordynator' && <SBtn onClick={() => setOkno(<DodajDokument projektId={p.id} close={zam} />)}>Dodaj</SBtn>}>Dokumenty</H2>}><Dokumenty p={p} /></TPanel></>}
+      b={<><Panel><H2>Szczegóły</H2><Dl w={90} rows={[[pl(kier, 'Kierowniczka', 'Kierownik'), kier?.nazwa || 'Do ustalenia'], ['Opiekun', p.opiekun || 'Do ustalenia'], p.budzet && ['Budżet', p.budzet], ['Nabór', n ? <Lk key="n" s={13} href={`/nabory/${n.id}`}>{n.kod}</Lk> : p.naborOpis]]} /></Panel><Panel><H2 r={<Lk s={13} onClick={() => setOkno(<Modal t="Pełna historia" close={zam}><Historia p={p} /></Modal>)}>Pełna</Lk>}>Historia</H2><ol style={css('list-style: none; margin: 0; padding: 0')}>{krotka.map((h, i) => <Ev key={i} t={h.opis} n={`${h.kto}, ${dataPl(h.data)}, ${h.godz}`} last={i === krotka.length - 1} />)}</ol></Panel></>} />{okno}</Projekt>;
+}

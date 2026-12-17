@@ -1,0 +1,32 @@
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body{margin:0}
+a{color:#00693C;text-decoration:none}a:hover{color:#00522F;text-decoration:underline}
+button,input,textarea,select{font-family:inherit}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+.t th,.t td{text-align:left;vertical-align:middle;padding:14px 12px;border-bottom:1px solid #EDF0EE}
+.t th{position:relative}
+.t thead th{font-size:13px;font-weight:500;color:#5A665F;padding:8px 12px;background:transparent;border-bottom:1px solid #E7EBE9}
+.t tbody th{font-weight:500}
+.t th:first-child,.t td:first-child{padding-left:28px}
+.t th:last-child,.t td:last-child{padding-right:28px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.s>section:last-child{border-bottom:0 !important}
+button:not(:disabled){cursor:pointer}button:disabled{cursor:not-allowed}
+.b:not(:disabled):hover{filter:brightness(.965)}.b.p:not(:disabled):hover{filter:brightness(1.12)}.ib:hover{background:#EEF2F0 !important}
+.nav:hover{background:#E3E9E5;text-decoration:none}.nav[aria-current]:hover{background:#FFFFFF}.cicho:hover{text-decoration:none}
+:focus-visible{outline:2px solid #00693C;outline-offset:2px}label:has(>input[type=text]:focus-visible){outline:2px solid #00693C;outline-offset:1px}label>input[type=text]:focus-visible{outline:0}
+.wiersz{transition:background .12s}.wiersz:hover{background:#F8FAF9}
+article.karta{transition:box-shadow .12s}article.karta:hover{box-shadow:0 2px 8px rgba(20,50,35,.14) !important}
+.poj:hover .op{text-decoration:underline}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);color:#17201B;font:400 15px/1.5 'Inter',sans-serif;box-shadow:0 0 0 1px rgba(20,50,35,.1),0 20px 60px rgba(10,30,20,.25)}
+dialog::backdrop{background:rgba(18,35,27,.38)}dialog.szeroki{width:min(820px,calc(100vw - 32px))}
+.toast{position:fixed;right:24px;bottom:24px;z-index:60;max-width:min(440px,calc(100vw - 48px))}
+.menu{position:fixed;z-index:50;min-width:200px;padding:6px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px rgba(20,50,35,.1),0 10px 30px rgba(10,30,20,.18);display:flex;flex-direction:column}
+.menu button,.menu a{display:block;text-align:left;border:0;background:transparent;border-radius:6px;padding:8px 10px;font-size:14px;font-weight:400;color:#17201B;text-decoration:none}.menu button:hover,.menu a:hover{background:#EFF6F2}
+.ukryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
